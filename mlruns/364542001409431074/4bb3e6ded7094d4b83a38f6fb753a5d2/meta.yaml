@@ -1,0 +1,15 @@
+artifact_uri: file:///Users/artemysintcov/Desktop/lab6/mlruns/364542001409431074/4bb3e6ded7094d4b83a38f6fb753a5d2/artifacts
+end_time: 1779297139861
+entry_point_name: ''
+experiment_id: '364542001409431074'
+lifecycle_stage: active
+run_id: 4bb3e6ded7094d4b83a38f6fb753a5d2
+run_name: unique-moth-386
+run_uuid: 4bb3e6ded7094d4b83a38f6fb753a5d2
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779297136447
+status: 3
+tags: []
+user_id: artemysintcov
