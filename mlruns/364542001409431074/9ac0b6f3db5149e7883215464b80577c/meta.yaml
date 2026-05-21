@@ -1,0 +1,15 @@
+artifact_uri: file:///Users/artemysintcov/Desktop/lab6/mlruns/364542001409431074/9ac0b6f3db5149e7883215464b80577c/artifacts
+end_time: 1779333294696
+entry_point_name: ''
+experiment_id: '364542001409431074'
+lifecycle_stage: active
+run_id: 9ac0b6f3db5149e7883215464b80577c
+run_name: glamorous-vole-949
+run_uuid: 9ac0b6f3db5149e7883215464b80577c
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779333291560
+status: 3
+tags: []
+user_id: artemysintcov

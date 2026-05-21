@@ -33,13 +33,12 @@ def clear_data(path2df):
         IQR = Q3 - Q1
         df = df[(df[col] >= Q1 - 1.5 * IQR) & (df[col] <= Q3 + 1.5 * IQR)]
 
-    # Признак: высокая криминогенность (бинарный)
+    # Признак: высокая криминогенность
     df['high_crime'] = (df['crim'] > df['crim'].median()).astype(int)
 
-    # Признак: близость к центру (dis < медианы)
+    # Признак: близость к центру 
     df['near_center'] = (df['dis'] < df['dis'].median()).astype(int)
 
-    # Признак: tax_per_room
     df['tax_per_room'] = df['tax'] / (df['rm'] + 1e-5)
 
     df = df.reset_index(drop=True)

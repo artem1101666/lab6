@@ -1,11 +1,3 @@
-"""
-Автоматические тесты для FastAPI приложения Boston Housing.
-
-Запуск:
-    pytest tests/ -v
-
-Тесты используют TestClient из FastAPI, не требуют запущенного сервиса.
-"""
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -17,7 +9,6 @@ from main import app
 client = TestClient(app)
 
 
-# Валидный пример входных данных (первая строка датасета Boston Housing)
 VALID_INPUT = {
     "crim": 0.00632,
     "zn": 18.0,
@@ -35,10 +26,9 @@ VALID_INPUT = {
 }
 
 
-# ---------- Тесты GET-эндпоинтов ----------
 
 def test_root_endpoint():
-    """Корневой эндпоинт возвращает информацию о сервисе."""
+    "Корневой эндпоинт возвращает информацию о сервисе"
     response = client.get("/")
     assert response.status_code == 200
     data = response.json()
@@ -47,7 +37,7 @@ def test_root_endpoint():
 
 
 def test_health_endpoint():
-    """Эндпоинт /health возвращает статус сервиса."""
+    "Эндпоинт /health возвращает статус сервиса"
     response = client.get("/health")
     assert response.status_code == 200
     data = response.json()
@@ -55,10 +45,9 @@ def test_health_endpoint():
     assert "model_loaded" in data
 
 
-# ---------- Тесты предсказаний ----------
 
 def test_predict_valid_input():
-    """Корректный запрос возвращает предсказанную цену."""
+    "Корректный запрос возвращает предсказанную цену"
     response = client.post("/predict", json=VALID_INPUT)
     assert response.status_code == 200
     data = response.json()
@@ -67,7 +56,7 @@ def test_predict_valid_input():
 
 
 def test_predict_price_in_reasonable_range():
-    """Предсказанная цена должна быть в разумном диапазоне (5–50 тыс. USD)."""
+    "Предсказанная цена должна быть в разумном диапазоне"
     response = client.post("/predict", json=VALID_INPUT)
     data = response.json()
     if "predicted_price" in data:
@@ -76,7 +65,7 @@ def test_predict_price_in_reasonable_range():
 
 
 def test_predict_missing_field():
-    """Отсутствие обязательного поля даёт ошибку 422."""
+    "Отсутствие обязательного поля даёт ошибку 422"
     incomplete = VALID_INPUT.copy()
     del incomplete["crim"]
     response = client.post("/predict", json=incomplete)
@@ -84,7 +73,7 @@ def test_predict_missing_field():
 
 
 def test_predict_wrong_type():
-    """Неверный тип данных даёт ошибку 422."""
+    "Неверный тип данных даёт ошибку 422"
     wrong = VALID_INPUT.copy()
     wrong["rm"] = "not a number"
     response = client.post("/predict", json=wrong)
@@ -92,15 +81,13 @@ def test_predict_wrong_type():
 
 
 def test_predict_empty_body():
-    """Пустой запрос даёт ошибку 422."""
+    "Пустой запрос даёт ошибку 422"
     response = client.post("/predict", json={})
     assert response.status_code == 422
 
 
-# ---------- Тесты на разные входные данные ----------
-
 def test_predict_high_value_house():
-    """Дорогой дом (много комнат, низкая преступность) — высокая цена."""
+    "много комнат, низкая преступность = высокая цена"
     high_value = VALID_INPUT.copy()
     high_value["rm"] = 8.5
     high_value["crim"] = 0.001
@@ -111,7 +98,7 @@ def test_predict_high_value_house():
 
 
 def test_predict_low_value_house():
-    """Дешёвый дом (мало комнат, высокая преступность) — низкая цена."""
+    "мало комнат, высокая преступность =низкая цена"
     low_value = VALID_INPUT.copy()
     low_value["rm"] = 4.0
     low_value["crim"] = 20.0
@@ -121,10 +108,8 @@ def test_predict_low_value_house():
     assert "predicted_price" in data
 
 
-# ---------- Тесты эндпоинта /logs ----------
 
 def test_logs_endpoint_responds():
-    """Эндпоинт /logs возвращает ответ (даже если БД не подключена)."""
     response = client.get("/logs")
     assert response.status_code == 200
     data = response.json()
